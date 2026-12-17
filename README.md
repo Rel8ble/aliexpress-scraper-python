@@ -14,7 +14,7 @@ A Python tutorial for scraping **AliExpress search results** as data: product ID
 ## Install
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 Get an API token at https://console.apify.com/settings/integrations and replace `<YOUR_APIFY_TOKEN>`.
@@ -35,7 +35,7 @@ run = client.actor("rel8ble/aliexpress-search-scraper").call(run_input={
     "includeAds": False,
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["position"], p["price"], p["ordersCount"], p["rating"], p["title"][:60])
 ```
 

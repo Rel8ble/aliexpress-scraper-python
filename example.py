@@ -33,7 +33,7 @@ run = client.actor(ACTOR_ID).call(run_input={
     "maxItemsPerSearch": 120,    # two pages per keyword (~$0.18 each)
     "includeAds": False,         # organic results only
 })
-items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+items = list(client.dataset(run.default_dataset_id).iterate_items())
 print(f"{len(items)} products for {len(keywords)} keyword(s)\n")
 
 fields = ["keyword", "position", "productId", "title", "price", "regularPrice",
